@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Berita Acara Klaim Non-Kapitasi</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Generator BA Klaim Non-Kapitasi</h1>
+    <div class="actions">
+      <label class="btn-upload">
+        Impor Excel / CSV
+        <input type="file" id="excelInput" accept=".xlsx, .xls, .csv" hidden>
+      </label>
+      <button id="btnDownloadWord">Unduh Word (.doc)</button>
+      <button id="btnDownloadPdf">Unduh PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="form-panel">
+      <h2>Data Berita Acara</h2>
+
+      <label>Kantor Cabang BPJS Kesehatan
+        <input type="text" id="kantorCabang" placeholder="Contoh: Kantor Cabang Baubau">
+      </label>
+
+      <label>Nama Puskesmas / FKTP
+        <input type="text" id="namaPuskesmas" placeholder="Contoh: Puskesmas X">
+      </label>
+
+      <label>Bulan & Tahun Pelayanan
+        <input type="text" id="bulanPelayanan" placeholder="Contoh: Oktober Tahun 2026">
+      </label>
+
+      <label>Tanggal Penerimaan / Kelengkapan / Serah Terima
+        <input type="date" id="tanggalTerima">
+      </label>
+
+      <label>Tanggal Hasil Verifikasi
+        <input type="date" id="tanggalVerifikasi">
+      </label>
+
+      <label>Kota Tanda Tangan
+        <input type="text" id="kotaBa" value="Baubau">
+      </label>
+
+      <label>Nama Kabag PMU
+        <input type="text" id="namaKabag" placeholder="Contoh: Prima Rezkiah">
+      </label>
+      <label>Staff Administrasi Klaim
+        <input type="text" id="staffAdministrasiKlaim" placeholder="Contoh: Yuni Sabrina Effendy">
+      </label>
+      <button type="button" id="btnTambahBaris">+ Tambah Jenis Pelayanan</button>
+    </section>
+
+    <section class="preview-panel">
+      <div class="tabs">
+        <button class="tab active" data-ba="lengkap">BA Lengkap</button>
+        <button class="tab" data-ba="kelengkapan">BA Kelengkapan</button>
+        <button class="tab" data-ba="serahterima">BA Serah Terima</button>
+        <button class="tab" data-ba="verifikasi">BA Hasil Verifikasi</button>
+      </div>
+
+      <div id="dokumenA4" class="paper-a4"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

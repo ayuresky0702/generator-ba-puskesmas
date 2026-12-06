@@ -1,0 +1,244 @@
+/* Reset & Pengaturan Dasar Antarmuka */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+/* Header Atas */
+.topbar {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.topbar h1 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.actions button,
+.btn-upload {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.btn-upload {
+  background-color: #059669;
+}
+
+#btnDownloadPdf {
+  background-color: #dc2626;
+}
+
+.actions button:hover,
+.btn-upload:hover {
+  opacity: 0.9;
+}
+
+/* Tata Letak Utama: Kiri (Form) & Kanan (Pratinjau) */
+.workspace {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  min-height: calc(100vh - 56px);
+}
+
+/* Panel Form Input */
+.form-panel {
+  background-color: #ffffff;
+  border-right: 1px solid #cbd5e1;
+  padding: 20px;
+  overflow-y: auto;
+  max-height: calc(100vh - 56px);
+}
+
+.form-panel h2 {
+  font-size: 16px;
+  margin-bottom: 14px;
+  color: #0f172a;
+}
+
+.form-panel h3 {
+  font-size: 14px;
+  margin: 18px 0 10px;
+  color: #334155;
+}
+
+.form-panel label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: #475569;
+}
+
+.form-panel input[type="text"],
+.form-panel input[type="date"],
+.form-panel input[type="number"] {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+#btnTambahBaris {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  background-color: #e2e8f0;
+  color: #1e293b;
+  border: 1px dashed #94a3b8;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Kartu Input Per Jenis Pelayanan */
+.item-pelayanan {
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.grid-status {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Panel Pratinjau */
+.preview-panel {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  max-height: calc(100vh - 56px);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab {
+  padding: 8px 16px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tab.active {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+/* Kertas A4 untuk Dokumen Berita Acara */
+.paper-a4 {
+  width: 210mm;
+  min-height: 297mm;
+  background-color: #ffffff;
+  padding: 20mm;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  font-family: "Times New Roman", Times, serif;
+  font-size: 11.5pt;
+  line-height: 1.45;
+  color: #000000;
+}
+
+/* Gaya Tabel Dokumen Resmi */
+.doc-title {
+  text-align: center;
+  font-weight: bold;
+  font-size: 12.5pt;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 10pt;
+}
+
+.doc-table th,
+.doc-table td {
+  border: 1px solid #000000;
+  padding: 5px 6px;
+}
+
+.doc-table th {
+  text-align: center;
+  background-color: #f2f2f2;
+}
+
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+.page-break {
+  page-break-before: always;
+  break-before: page;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 2px dashed #cbd5e1;
+}
+
+/* Pengaturan Cetak / PDF */
+@media print {
+  body { background: #ffffff; }
+  .topbar, .form-panel, .tabs { display: none !important; }
+  .workspace { display: block; }
+  .preview-panel { padding: 0; max-height: none; overflow: visible; }
+  .paper-a4 {
+    box-shadow: none;
+    padding: 0;
+    width: 100%;
+  }
+  .page-break {
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .workspace { grid-template-columns: 1fr; }
+  .form-panel, .preview-panel { max-height: none; }
+  .paper-a4 { width: 100%; padding: 14px; }
+}
